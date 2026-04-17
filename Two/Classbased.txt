@@ -1,0 +1,25 @@
+Class Based implementation will create a javascript class at the end 
+to create class based component we have to create a class that extends React.component
+whenever class component is rendered React creates an new instance of instance
+The way of passing props and declarinng component in other components remains same
+The props can be accessed by contructor and we have to call super(props) inside it and we can access props inside the class with this.props keyword
+we will write the code that has to be rendered or returned by the class component we have to write inside render(){...return /anything inside this will be returned to parent and displayed in UI}
+we can create state variables inside constructor using this.state = {//statevariable:value,statevariable2:value}
+you can use it inside the class through this.statevariable
+
+execution flow of one parent with two children
+
+Parent constructor
+parent render
+ Child1 constructor
+ Child1 render
+ Child2 constructor
+ Child2 render
+ Child1 did mount
+ Child2 did mount
+ Parent did mount
+
+ react lifecycle
+
+ two phases  = RenderPhase(constructor()+render() from parent to child) renders the DOM   + Commit Phase(didmount from child to parent) Updates the DOM and ref
+ go to this for best https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/  

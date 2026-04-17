@@ -1,0 +1,20 @@
+Reconcilation Algorithm  React 16 (React Fiber)  React 18
+
+initially our property has 7 items but later on the property updated with 3 items
+as we used useState() in UI we are able to see the updated data on btn click but how it happened
+
+
+React has virtual DOM 
+Virtual Dom is  a representation of actual DOM (objects of components)js representation of actual HTMl
+
+
+
+Diff Algorithm
+
+which will compare the virtual DOMs and updates the UI
+
+
+
+
+
+

@@ -1,0 +1,50 @@
+While coding we should follow Single Responsibility approach which make sures the component is to fullfill specific task so that we can acheive modularity and rdability and testability
+
+Custom Hook
+crating a javascript function name start with useFunctionname()
+
+//Lazy loading 
+//dynamic Loading
+//code splitting
+//chunking
+In React we will bundle all the js files/components into one javascript file when application loaded into browser
+
+
+inorder to make a component lazy loading/load on demand react provides one feature named lazy
+Lazy loading all the components may not be needed on initial load they might be designed for specific purposes or on invoke of specif thing 
+so we can load those components on demand using lazy loading feature provided by react
+
+ex:
+import {lazy} from react
+
+do not import component u want to load lazily into the App.js directly instead of that import like this
+const Generic = lazy(()=>import('./Components/Groceries.js'))
+
+then we have to wrap our component that needs to be loaded lazy inside <Suspense fallback={u have to enter JSX code}><Groceries/></Suspense>
+
+
+Controlled vs Controlled components
+
+Controlled compoennt if u want to make the component rendered based on any of the props then it will become controlledcompoennt necause props are being passed form parent and ur rendering child based on props sent by parent
+
+Uncontrolled component
+it will not dependent on props to rendered
+
+
+
+Lifting the state up
+
+when u have multiple chod components to a parent and u want to control each of it such if u want to colapse other sibilings while keeping one sibiling  expanded based on some activity on that
+that can be achioeved by lifting the state up basically we will call amethod on parent on performing an activity on child and that child might set the state variable that decides rendering of the child 
+basically we are communicating from child to parent by passing props
+
+EX:
+
+parent{
+    <child expandORcollapsechild=()=>{setIndex(index)}>
+}
+
+child=(expandORcollapsechild)=>{
+    <button
+onClick="expandORcollapsechild();"/>
+}

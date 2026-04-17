@@ -1,0 +1,27 @@
+//React is component based
+every element should come under one parent at the end u can't render two 
+elements which are at same level
+//class based components - old
+//functional components - new
+we can create a func compo using const Funcomp = ()=>{} or ()=>();
+we can inject a js into html using {}
+we can keep funccompo inside js
+It is a best practise to keep all the components in one folder that is in search
+Before importing an component we have to export it first
+export default componentname;
+Never keep hard coded data in component fiolder or components fiolderCre
+Create a file under another folder then create all in that file
+
+we can export something from one file and import that to another file and use something in imported file
+
+There are two ways to export
+1. export default filename/propertyName
+2. if u have multiple things to export u can use named exports
+ex: export propertyName = value
+import {propertyName} from 'path'
+we can use the imported value with propertName any where in the file
+
+
+
+
+Config Driven UI

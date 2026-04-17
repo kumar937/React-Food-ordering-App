@@ -1,0 +1,113 @@
+Testing
+
+A developer can do three types of testings
+
+1. Unit testing : testing one component in isolation
+
+2. Integration Testing: testing a requirement /fix that is involved with multiple compoennts are involved 
+
+3. End To End testing : testing entire application (selinium,cyper,..)
+
+Lets use one standard library 
+
+React testing library
+
+if we create React application using create react app React testing library will be integrated with in the app by default
+
+As we build app using Parcel we have to setup explicitly
+
+React testing library is using Jest  library that is the common or stadard library for javascript
+
+Jest in background uses Babel library
+
+Steps to setup Testing environment:
+
+npm i -D @testing-library/react
+npm i -D jest
+npm install --save-dev babel-jest @babel/core @babel/preset-env (https://jestjs.io/docs/getting-started To use Babel, install required dependencies:)
+At root level of the project means src for us create a file named 
+babel.config.js
+module.exports = {
+  presets: [
+    ['@babel/preset-env', {targets: {node: 'current'}}],
+    '@babel/preset-typescript',
+  ],
+}; 
+paste this contents
+then configure .parcelrc by taking contents from parcel documentation
+paste them http://parceljs.org/languages/javascript/ search for Babel
+ after setting up
+ we have to give npm run test 
+ it shows 0testcases found means set up ready for designing testcases
+
+ Now we have to create a jest configurstion file that will be picked for testing the application
+npx create-jest
+ will get sequence of questions
+Would you like to use Typescript for the configuration file? ... no
+√ Choose the test environment that will be used for testing » jsdom (browser-like)
+√ Do you want Jest to add coverage reports? ... yes
+√ Which provider should be used to instrument code for coverage? » babel
+√ Automatically clear mock calls, instances, contexts and results before every test? ... yes
+https://testing-library.com/docs/react-testing-library/setup#jest-28 or latest
+we have to install this npm install --save-dev jest-environment-jsdom
+
+overview
+Install jest
+Install Babel dependencies
+Configure babel
+Configure parcel configuration file to disable default babel transpilation
+jest- npx create-jest
+Install JSDom library
+Install @babel/preset-react to render JSX in JSDOM then add the preset in Babel configuration
+Install @testing-library/jest-dom
+
+
+The testcases we write for components will be tested in JSDOM environmet/platform
+
+After all the above 
+npm run test
+this shows 0 matches and some regx
+ testMatch: **/__tests__/**/*.?([mc])[jt]s?(x), **/?(*.)+(spec|test).?([mc])[jt]s?(x) - 0 matches
+ because it will search for test files in two ways search for __tests__ foldreer and inside that search for any file  with .ts or .js and considers it as test file
+ or it search for any file with .spec.ts/js or test.ts/js at root level and considers it as test file 
+
+ __(double underscore is called as dunder) 
+ lets start with simple test cases on js file sum.js
+
+ to render JSX we need to install @babel/preset-react
+
+
+
+ IMP points:
+
+ When we test a by rendering it such as our body.js which has fetch function and it is async function
+ C:\React\Namaste-React\one\src\Components\Body.js:835
+    (cov_2fnk8qcu79().s[6]++, await fetch(
+                              ^
+
+[ReferenceError: fetch is not defined]
+
+we will get this error bcoz fetch() is provided by browser but while testing we will render it in JSDOm which will not provide fetch()
+so to overcome this we will be creating a mock function for fetch which simulates as actual fetch() to do that
+global.fetch = jest.fn()// which will return a mick function global is a object that holds our component when rendered in JSDOM
+global.fetch = jest.fn(()=>{
+  return Promise.resolve(
+    json:()=>{
+      return Promise.resolve(data)//as it is JSDOM we can not make actual API cals we have to use mick data
+    }
+  )
+})
+
+it("Should check weather restaurants loaded on body component load", async ()=>{
+  act(await ()=>render(<BrowserRouter><Body/></BrowserRouter>))//we should provide or render components which will work with async operations or data inside act which is provided by testing library
+})//as it is using an async function fetch we have to declare this function as async and make the call back method of act as await
+
+
+jest will provide some usefull helper functions 
+
+beforeAll() //will be called before all it's or tests
+beforeEach() // will be called before each it or test
+afterAll() // will be called after all the tests or its
+afterEach() // will be called after each it or test
+
+

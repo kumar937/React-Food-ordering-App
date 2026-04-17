@@ -1,0 +1,6 @@
+page->header(logo,space,HOME,ABOUT )
+     ->body(searchBar,search button,restocard(foodcard(image,addtocartbtn,price)))
+     ->Footer(copyrights,address,contact,links)
+
+will add a button named top rated restURANT
+Which will show only top rated restaurents.

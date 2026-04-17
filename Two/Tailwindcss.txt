@@ -1,0 +1,11 @@
+There are popular libraries to add css to React such as bootstrap,Chakra Ui,Ant design, Material Ui
+generally React uses Styled compoennts approach to add styles to components
+we can use scss or sass 
+
+Let's Learn about Tailwind css
+
+Go to https://tailwindcss.com/docs/installation/framework-guides
+install and configure it based on the framwork ur using
+in this project it is configured according to Parcel 
+
+use extension Tailwindintelisense

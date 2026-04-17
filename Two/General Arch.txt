@@ -1,0 +1,20 @@
+Microservices: set of apis seaperation of reponses (single responsibility principle) (BE,Ui,DB,AUTH)
+
+each microservice can be independent of eachother so we can develop each of them in any of the language we want and all will run in different ports and can be deployed seaperately
+
+
+Two approaches : to make an API call from UI to BE to get data
+
+1. On Page Load -> call BE -> get data -> Render UI
+2. On page Load -> Render Ui -> Call BE -> get Data -> Rerender UI (commonly used) 
+
+fetch() to get data from api. it will return a promise
+
+usage
+
+Cors policy : when you call something from one origin which is in another origin browser will throw an error
+
+Shimmer Ui which will tell u to display the skeleton until the Ui fetch data from api
+
+Conditional Rendering
+if we have a condition to render 

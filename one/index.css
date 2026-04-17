@@ -1,0 +1,7 @@
+@import "tailwindcss";
+.heading{
+    color:orange;
+}
+#welcomestyle{
+    color: green;
+}

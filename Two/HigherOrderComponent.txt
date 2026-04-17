@@ -1,0 +1,25 @@
+Higher Order Components
+
+is a component which wil take a component as input and returns an component as output by enhancing it
+
+let's create a component which will take restaurant card and add a label promoted to it and return the restaurant card
+
+export cosnt withLabelRestaurant = (RestaurantCard)=>{
+    return(
+        (props)=>{
+        return(
+                <RestaurantCard ...props/>//return the enhanced RestaurantCard
+        )
+    }
+        
+    )
+}
+
+in other component 
+import {withLabelRestaurant} from ..
+
+const promotedRestaurant = withLabelRestaurant(RestaurantCard)
+
+use it any where like this <promotedRestaurant {props}/>
+
+

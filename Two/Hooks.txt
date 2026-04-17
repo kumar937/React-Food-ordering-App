@@ -1,0 +1,40 @@
+Hook is a normal java script function which has it's own purpose
+
+1. UseState()
+
+we have to import using named import
+import {useState} from 'react'
+
+useState() it takes the value that we have to initialize to the propertyName
+const [propertyName,setPropertyName] = useState(default value)
+ex: const [data,setData] = useState([]);//nothing but useState() returning an array and ur data = array[0] , setData = array[1] as we are using destructuring here.
+..
+..
+setData([1,2,3])//some where in the code u wrote this line it will set the value for data what ever u pass header
+// on executing this line React will rerender the component in the sense (it will remove the component from DOM and Re creates the component in DOm with updated data)
+
+Definition: Whenever a state variable updates react will re renders the component.
+React is known for fast bcoz it will do DOM operations very quickly
+
+if u have one header component and it contains three variables with useState and if any where in the code we set the variable value the entire component wil be re rendered or reexecutes entire function
+and it will be done very fast by using React fiber or recocilation algorithm
+
+*. Usestate is used to create a local variables for funcctional component and must be declared inside function body.
+*. never create state variable inside if conditons or inside anyother blocks other than functional component and declare them at the top/start of the body
+*. 
+
+
+2. useEffect(()=>{}, [])
+it takes a call back function and dependency array
+React will call the call back function of useEffect once the component is rendered 
+
+*. useEffect will be called after everytime the component is rendered
+*.useEffect(()=>{console.log("useeffect called")}) only call back is the mandatory parameter if u do not pass dependencies it will be called everytime the component renders a component will be rendered for every set of usestate variable.
+*.useEffect(()=>{console.log("useeffect called")},[]);// if u pass empty dependency array it will get called for initial load not for every render so it will get called only once.
+*.useEffect(()=>{console.log("useeffeect called")},[label])//it will be called whenever the label variable is updated.
+
+
+
+3. useRouteError
+*. React-router-dom provides Hook named {useRouteError} which will return an object that contain error details
+const error = useRouteError();

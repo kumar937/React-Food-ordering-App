@@ -1,0 +1,116 @@
+Redux is needed/useful while application is working on huge data we can use Zustand as well instead of redux
+
+Redux provides two libraries one is redux toolkit and react-redux
+
+Lets use redux tool kit in our app to build cart on clicking add button on the item
+
+Redux tool kit 
+The Redux Toolkit package is intended to be the standard way to write Redux logic. It was originally created to help address three common concerns about Redux:
+
+"Configuring a Redux store is too complicated"
+"I have to add a lot of packages to get Redux to do anything useful"
+"Redux requires too much boilerplate code"
+
+we will be building cart page and cart-itemsin count in nav bar
+
+Redux is mainly used for state management of our aplication 
+
+
+Redux tool kit or redux store  is mainly an large js object that is having lots of data
+
+we can create slices in this object like to store different kinds of data that we want to access across our application 
+slicing is nothing but logical partitions made in redux object 
+if we want to store the cart data(items added to cart) then we will be creating a slice named cart
+to store logged in user info we will be creating another slice named loggedinuser slice,etc.,
+
+so the redux object having two slices cart data and loggedinuser info
+
+when we click on add button on item it Dispatches an Action which calls an Reducer function which Modifies the slice of the redux store
+
+Writting data into reduxobject: 
+
+we can not directly modify the slice in redux store we have to dispatch an action then it calls a reducer function which will modifies the slice in redux store
+
+Redaing data from reduxobject or slice in it:
+
+we have to subscribe to the redux object/store using Selector and then whenever the slice data updated the subscriber will be updated with new data automatically
+
+due to this when we click on add button in menu items then data will be set in cart slice and then navbar section will be updated with cart-1
+
+let's implement
+
+#Redux tool kit
+
+install @reduxjs/toolkit and react-redux
+Build our store for app
+create a slice
+Dispatch(action)
+Selector
+
+
+Important things to consider in Redux
+
+Point-1
+only subscribe to the correct item or slice u want to access
+
+Ex-1: const cartItems = useSelector((state)=>{return state.cart.items })
+
+Ex-2: const cartItems = useSelector((state)=>{return state })
+
+then u can use cartItems.cart.items
+
+but in EX:2 it is make more load because we are subscribing to whole store 
+
+in EX:1 it is only subscribing to only thing it needed that is small portion of the store so it will be more efficient compared to EX:2
+
+Point-2
+
+we will define reducers inside createslice with reducers:{addItem:(state,action)=>{..},..}
+then export default cartSlice.reducer  here reducer is the combination of reducers which we defined for reducers:...
+then we will import like this
+import cartReducer from './cartSlice'
+
+will use like this
+const appStore= configureStore({
+    reducer:{
+        cart:cartReducer
+    }
+})
+
+in this whole thing we have to remember where we use reducers and reducer named
+
+
+Point-3
+
+In older or Venilla Redux we should not mutate the state but in latest Redux we have to mutate the redux
+addItem:(state,Action)=>{state.cart.items.push(Action.payload)}
+
+Earlier:
+addItem:(state,Action)=>{
+    const newState = ...state
+    newState.cart.items.push(Action.payload)
+    return newState
+}
+
+but now this we do not need to do all this because Redux handling the same thing in the background using Immer
+
+Immer will take the current state and compare it with original state then make changes in the original state
+
+so the state which we are getting in 
+
+addItem:(state,Action)=>{
+    state.cart.items.push(Action.payload)//state is a local variable that is pointing to the memory address where the actual cart slice of redux store or our appStore sitting in the memory
+    //so if we do state="hello" our local variable will get value with hello but the appStore would not be modified
+    //because of that we are not doing state=[]  for clear cart instead of that we are using state.cart.items.length=0
+    }
+
+
+
+    small example:
+  
+
+  we have reduxdevtools chrome extension which is very ery useful
+
+
+
+

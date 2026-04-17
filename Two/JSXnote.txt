@@ -1,0 +1,13 @@
+we can create app with jsx or without jsx
+JSX is not html in javascript
+JSX is HTML like syntax
+
+Facebook developers created JSX to provide readability to the code using JSX
+JS engine understands ES6
+so Parcel comes into picture 
+Parcel(Babel one of the package that takes jsx into ES6) will transPile JSX into browser understanble formate
+
+in JSX we have to use className because we are not working on html elements we are working on DOM elements
+we have to identify what are the attributes we have to use on other tags like a,dropdown, etc.,
+
+

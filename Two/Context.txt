@@ -1,0 +1,43 @@
+Need of Context mechansim 
+if we want to pass data from nth node to n+10th node in a tree we will pass as props from n to n+10 nodes and it is actual used only in n+10th node then passing data as props for between nodes is not needed
+so instead of passing a s props we can make data as a centeralized store using context and we can access that data via context in any of the component
+
+
+to create a context we have to import createContext from react and then pass data means object which u want to be accessed globally
+then export the context
+Ex: 
+
+//creatinhg context
+import {createContext} from 'react';
+const userContext = createContext({name:"Ganesh Kumar"});
+export default userContext;
+
+
+//importing context
+import userContext from './utils/context'
+import {useContext} from 'react'
+
+const {loggedInUser} = useContext(userContext);
+
+console.log(loggedInUser)
+//ganesh Kumar
+
+
+//updating context
+
+<userContext.provider value={{loggedInUser:"Ravi"}}>
+<App>
+<header/>
+</App>
+<userContext.provider/>
+example:
+
+  <UserContext.Provider value={{loggedInUser:username,setUserName}}>
+    <div id="app">
+  <Header/>
+    {/* <Body/> */}
+    <Outlet/>
+
+    </div>
+    </UserContext.Provider>
+

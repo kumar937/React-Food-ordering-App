@@ -1,0 +1,80 @@
+cors issue quick solution : corsproxy.io
+To use routing we should install react-router-DOm
+npm i react-router-dom
+created "react-router-dom": "^7.13.0" version 7
+To use routing we have to define routes in our App
+we will do that by importing createBrowserRoute from react
+import {createBrowserRoute} from 'react'
+const routes = createBrowserRoute([
+    {path:'/',
+element:"<App/>"//you have to mention which component needs to loaded on routing to this / path
+},
+{
+  path:'/',
+  element:<AppLayout/>,
+  errorElement:<Error/>// component will be rendered when any errors encountered on routing to component
+}
+]
+);
+then we have to import Routerprovider to provide our 'react-router-dom'
+instead of root.render();=>root.render()
+we should pass created routes variable to <Routerprovider "router"={routes}/> //as props
+React-router-dom provides Hook named {useRouteError} which will return an object that contain error details
+const error = useRouteError();
+
+*. For navigating from one component to another component we can use <a href='/about'></a> but anchor tag will reloads the entire application instead of loading the component we are navigating to
+
+so we will use <Link > component which will only loads the component we are navigating to.
+
+*. To route to diffrent components/pages on button clicks or some changes we have to use <link> from react-router-dom and we have to pass the props to='/about'
+import Link from 'react-router-dom'
+<link to="/about"/>
+
+
+
+Child components:
+
+if we have 3 components/page and we  want to display one page/component always and we want one of other two components to be displaayed based on some action or changes
+to achieve that we utilize Child components
+
+*. import Outlet from 'react-router-dom'
+
+place <Outlet/> below the component one where u r rendering it
+
+and define paths in such a way that 
+
+const routes = createBrowserRouter([
+{
+    path:'/',
+    element:<AppLayout(component one)/>,
+    children:[{
+        path:'/about(component two)'
+        element:<ComponentOne/>
+    },
+    {
+        path:'/about(component two)'
+        element:<ComponentOne/>
+    },...
+    ]
+}
+
+])
+
+
+we havce to add children attribute inside route object of parent and it takes array of component route objects
+when ever we navigate to any child route the <Outlet /> is replaced by the child component
+
+
+Routing parameters
+
+ {
+    path:'/restaurantmenu/:resID',
+    element: <RestaurantMenu/>
+  }
+
+  resId is going to be the dyanmic value and when we load local:1234/restaurantmenu/resID
+  it will pass resId as parameter to your child component
+
+  In child component we can get it using UseParams
+  import {UseParams} from 'react-router-dom'
+  const id = UseParams();(resId value);
